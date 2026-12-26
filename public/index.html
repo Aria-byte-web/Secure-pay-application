@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecurePay Wallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#">SECUREPAY</a>
+    <nav><a href="#wallet">Wallet</a><button id="logout" class="navbtn" type="button" hidden>Log out</button></nav>
+  </header>
+
+  <section class="hero">
+    <h1>Send money once.</h1>
+    <p>Atomic transfers and safe retries, so every rupee is accounted for.</p>
+    <a class="pill" href="#wallet">Open your wallet</a>
+  </section>
+
+  <main id="wallet">
+    <section id="auth-view" class="card auth">
+      <h2>Log in or create an account</h2>
+      <form id="auth-form" novalidate>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" minlength="8" autocomplete="current-password" required>
+        <small>At least 8 characters.</small>
+        <div class="actions">
+          <button class="btn" type="submit">Log in</button>
+          <button id="register" class="btn ghost" type="button">Create account</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="app-view" class="dash" hidden>
+      <p id="demo-note" class="note" hidden>Demo mode: sample data, no server needed.</p>
+      <div class="card balance-card">
+        <p class="label">Wallet balance</p>
+        <p id="balance" class="balance">&#8377;0.00</p>
+        <form id="topup-form" novalidate>
+          <label for="topup">Add money</label>
+          <div class="row">
+            <input id="topup" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="500.00" required>
+            <button class="btn" type="submit">Add money</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Send money</h2>
+        <form id="send-form" novalidate>
+          <label for="to">Recipient email</label>
+          <input id="to" type="email" placeholder="ravi@test.com" required>
+          <label for="amt">Amount</label>
+          <input id="amt" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="150.50" required>
+          <label for="note">Note (optional)</label>
+          <input id="note" type="text" maxlength="140" placeholder="Lunch">
+          <button class="btn full" type="submit">Send money</button>
+        </form>
+        <div id="replay" class="replay" hidden>
+          <p>Simulate a retry: the same request goes out again with the same Idempotency-Key. No extra money should move.</p>
+          <button id="replay-btn" class="btn ghost" type="button">Send the same payment again</button>
+        </div>
+      </div>
+
+      <div class="card wide">
+        <h2>Activity</h2>
+        <ul id="activity" class="activity"></ul>
+        <p id="empty" class="note" hidden>No transactions yet. Add money to get started.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
